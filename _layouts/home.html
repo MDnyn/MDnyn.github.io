@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<ul class="post-list">
+{%- for post in site.posts -%}
+  {%- assign words = post.content | strip_html | number_of_words -%}
+  {%- assign thumb = post.image -%}
+  {%- if thumb and post.media_subpath -%}{%- unless thumb contains '/' -%}{%- assign thumb = post.media_subpath | append: '/' | append: thumb -%}{%- endunless -%}{%- endif -%}
+  <li class="post-item{% if thumb %} has-thumb{% endif %}">
+    {%- if thumb -%}<img class="thumb" src="{{ thumb | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">{%- endif -%}
+    <div>
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time> &middot; {{ words | divided_by: 200 | plus: 1 }} min read</p>
+      <p class="excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 220 }}</p>
+    </div>
+  </li>
+{%- else -%}
+  <li class="empty">Nothing published yet.</li>
+{%- endfor -%}
+</ul>

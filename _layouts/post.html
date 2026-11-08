@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<aside class="toc" aria-label="Contents">
+  <a class="toc-brand" href="{{ '/' | relative_url }}">
+    <img src="{{ site.avatar | relative_url }}" alt="{{ site.title }}" width="24" height="24">
+    <span>{{ site.title }}</span>
+  </a>
+  <nav id="toc"></nav>
+</aside>
+
+<article class="post">
+  <a class="back" href="{{ '/' | relative_url }}">&larr; {{ site.title }}</a>
+  <h1>{{ page.title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time></p>
+  <div class="post-content">
+{{ content }}
+  </div>
+</article>
+
+<script>
+  (function () {
+    var toc = document.getElementById('toc');
+    var heads = document.querySelectorAll('.post-content h2[id], .post-content h3[id]');
+    if (heads.length < 2) { toc.parentNode.classList.add('toc-empty'); return; }
+    heads.forEach(function (h) {
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      if (h.tagName === 'H3') a.className = 'sub';
+      toc.appendChild(a);
+    });
+    var links = toc.querySelectorAll('a');
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '0px 0px -75% 0px' });
+    heads.forEach(function (h) { obs.observe(h); });
+  })();
+</script>
