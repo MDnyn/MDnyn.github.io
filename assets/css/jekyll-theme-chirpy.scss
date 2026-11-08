@@ -1,0 +1,214 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ===== Pixel batik — art from tools/batik.py ===== */
+
+$img: '{{ "/assets/img/batik" | relative_url }}';
+$pixel: 'Pixelify Sans', 'Silkscreen', monospace;
+
+@mixin bk-light {
+  --main-bg: #f4f2f8;
+  --mask-bg: #c8c2d6;
+  --main-border-color: #e6e0f0;
+  --text-color: #2e2a3d;
+  --text-muted-color: #6f6a80;
+  --heading-color: #231f33;
+  --label-color: #5a5470;
+  --link-color: #2c66cf;
+  --link-underline-color: #d8d0ea;
+  --blockquote-border-color: #d9c6e6;
+  --sidebar-bg: #ece8f3;
+  --sidebar-border-color: #e1dbec;
+  --sidebar-muted-color: #4f4964;
+  --sidebar-active-color: #2b2c66;
+  --sidebar-hover-bg: rgb(180 71 159 / 10%);
+  --site-title-color: #b4479f;
+  --site-subtitle-color: #6f6a80;
+  --avatar-border-color: #ffffff;
+  --topbar-bg: rgb(244 242 248 / 84%);
+  --card-bg: #ffffff;
+  --card-hover-bg: #fbf8fe;
+  --toc-highlight: #b4479f;
+  --btn-share-hover-color: #b4479f;
+  --checkbox-checked-color: #2c66cf;
+  --tb-odd-bg: #faf8fd;
+  --tb-border-color: #e6e0f0;
+  --bk-band: rgb(255 255 255 / 55%);
+  --bk-line: #e4def0;
+  --bk-accent: #b4479f;
+}
+
+@mixin bk-dark {
+  --main-bg: #15132a;
+  --mask-bg: #0b0a18;
+  --main-border-color: #2c2850;
+  --text-color: #d9d6ea;
+  --text-muted-color: #9893b4;
+  --heading-color: #f1eefc;
+  --label-color: #b3aed0;
+  --link-color: #86b8ff;
+  --link-underline-color: #3a3566;
+  --blockquote-border-color: #4a3a6e;
+  --sidebar-bg: #1b1836;
+  --sidebar-border-color: #2a2650;
+  --sidebar-muted-color: #b6b1d4;
+  --sidebar-active-color: #ffffff;
+  --sidebar-hover-bg: rgb(224 127 203 / 12%);
+  --site-title-color: #e07fcb;
+  --site-subtitle-color: #9893b4;
+  --avatar-border-color: #2a2650;
+  --topbar-bg: rgb(21 19 42 / 84%);
+  --card-bg: #1e1b3a;
+  --card-hover-bg: #24204a;
+  --toc-highlight: #e07fcb;
+  --btn-share-hover-color: #e07fcb;
+  --checkbox-checked-color: #86b8ff;
+  --tb-odd-bg: #1b1836;
+  --tb-border-color: #2c2850;
+  --bk-band: rgb(255 255 255 / 3%);
+  --bk-line: #2c2850;
+  --bk-accent: #e07fcb;
+}
+
+/* same selectors Chirpy 7.6 uses (Bootstrap's data-bs-theme); later in the file, so these win */
+:root[data-bs-theme='light'] { @include bk-light; }
+:root[data-bs-theme='dark'] { @include bk-dark; }
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) { @include bk-light; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) { @include bk-dark; }
+}
+
+/* the wall: pale ground, angled bands, drifting sparkles */
+body {
+  background-color: var(--main-bg);
+  background-image:
+    repeating-linear-gradient(-14deg, transparent 0 240px, var(--bk-band) 240px 330px),
+    url('#{$img}/tile.svg');
+  background-size: auto, 288px 288px;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+}
+
+::selection { background: rgb(180 71 159 / 22%); }
+
+a:hover { color: var(--bk-accent); }
+
+/* sidebar: the garden grows from the bottom */
+#sidebar {
+  background:
+    url('#{$img}/sidebar.svg') no-repeat center bottom 3.2rem / 100% auto,
+    var(--sidebar-bg);
+
+  #avatar {
+    image-rendering: pixelated;
+    box-shadow: 0 0 0 3px var(--bk-line);
+  }
+
+  .site-title {
+    font-family: $pixel;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--site-title-color);
+  }
+
+  .nav-item.active .nav-link span { color: var(--bk-accent); }
+
+  .sidebar-bottom {
+    position: relative;
+    background: var(--sidebar-bg);
+    border-top: 1px solid var(--bk-line);
+    padding-top: 0.5rem;
+  }
+}
+
+/* home: the mural banner above the posts */
+#post-list::before {
+  content: '';
+  display: block;
+  height: clamp(110px, 17vw, 220px);
+  margin: 0.25rem 0 1.25rem;
+  background: url('#{$img}/banner.svg') center bottom / contain no-repeat;
+  image-rendering: pixelated;
+  border-bottom: 3px solid transparent;
+  border-image: repeating-linear-gradient(90deg,
+      #b4479f 0 8px, transparent 8px 12px, #2c66cf 12px 20px, transparent 20px 24px,
+      #b6c339 24px 32px, transparent 32px 36px, #ef8c29 36px 44px, transparent 44px 48px) 3;
+}
+
+/* post cards: an outline flower in the corner, colour rotating down the list */
+#post-list .card-wrapper {
+  position: relative;
+  border: 1px solid var(--bk-line);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    opacity: 0.85;
+    background: url('#{$img}/flower-line-0.svg') center / contain no-repeat;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+
+  @for $i from 1 through 6 {
+    &:nth-child(6n + #{$i})::after { background-image: url('#{$img}/flower-line-#{$i - 1}.svg'); }
+  }
+
+  .card-title {
+    color: var(--heading-color);
+    padding-right: 1.75rem;
+  }
+}
+
+/* section headings in the pixel face, marked with a flower and a stitched rule */
+.content h2 {
+  font-family: $pixel;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.content h2 {
+  padding-bottom: 0.45rem;
+  background: repeating-linear-gradient(90deg,
+      #b4479f 0 6px, transparent 6px 10px, #2c66cf 10px 16px, transparent 16px 20px,
+      #b6c339 20px 26px, transparent 26px 30px) bottom left / 100% 3px no-repeat;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin-right: 0.45em;
+    vertical-align: -0.05em;
+    background: url('#{$img}/mark.svg') center / contain no-repeat;
+    image-rendering: pixelated;
+  }
+}
+
+/* figures and code sit on cards so they read against the patterned wall */
+.content img { border-radius: 6px; }
+
+.content figure,
+.content > p > img { background: var(--card-bg); }
+
+#tail-wrapper footer { border-top: 1px solid var(--bk-line); }
