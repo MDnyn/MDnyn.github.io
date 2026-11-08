@@ -1,0 +1,55 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* Home: a plain post list instead of cards */
+
+#post-list.plain-list {
+  margin-top: 1.5rem;
+
+  .plain-item {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--main-border-color);
+
+    &:first-child { padding-top: 0.5rem; }
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.4;
+
+    a { color: var(--heading-color); }
+    a:hover { color: var(--link-color); text-decoration: none; }
+  }
+
+  .plain-meta {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted-color);
+  }
+
+  .plain-excerpt {
+    margin: 0.6rem 0 0;
+    color: var(--text-muted-color);
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* Home keeps the right column empty, as the layout looked before there were posts */
+#main-wrapper:has(#post-list.plain-list) #panel-wrapper .access { display: none; }

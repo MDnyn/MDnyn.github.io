@@ -1,20 +1,60 @@
 ---
 layout: default
 ---
-<ul class="post-list">
-{%- for post in site.posts -%}
-  {%- assign words = post.content | strip_html | number_of_words -%}
-  {%- assign thumb = post.image -%}
-  {%- if thumb and post.media_subpath -%}{%- unless thumb contains '/' -%}{%- assign thumb = post.media_subpath | append: '/' | append: thumb -%}{%- endunless -%}{%- endif -%}
-  <li class="post-item{% if thumb %} has-thumb{% endif %}">
-    {%- if thumb -%}<img class="thumb" src="{{ thumb | relative_url }}" alt="{{ post.title | escape }}" loading="lazy">{%- endif -%}
-    <div>
+
+{%- comment -%}
+  Chirpy's sidebar, top bar and footer, with a plain post list in the centre instead of cards:
+  title, date and read time, a two-line excerpt, and a rule between posts.
+{%- endcomment -%}
+
+{% assign all_pinned = site.posts | where: 'pin', 'true' %}
+{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+{% assign posts = '' | split: '' %}
+{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
+{% assign visible_end = visible_start | plus: paginator.per_page %}
+
+{% if all_pinned.size > visible_start %}
+  {% if all_pinned.size > visible_end %}
+    {% assign pinned_size = paginator.per_page %}
+  {% else %}
+    {% assign pinned_size = all_pinned.size | minus: visible_start %}
+  {% endif %}
+  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
+    {% assign posts = posts | push: all_pinned[i] %}
+  {% endfor %}
+{% else %}
+  {% assign pinned_size = 0 %}
+{% endif %}
+
+{% assign normal_size = paginator.posts | size | minus: pinned_size %}
+{% if normal_size > 0 %}
+  {% if pinned_size > 0 %}
+    {% assign normal_start = 0 %}
+  {% else %}
+    {% assign normal_start = visible_start | minus: all_pinned.size %}
+  {% endif %}
+  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
+  {% for i in (normal_start..normal_end) %}
+    {% assign posts = posts | push: all_normal[i] %}
+  {% endfor %}
+{% endif %}
+
+<div id="post-list" class="plain-list flex-grow-1 px-xl-1">
+  {% for post in posts %}
+    {% assign words = post.content | strip_html | number_of_words %}
+    {% assign read_time = words | divided_by: 180 %}
+    {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
+    <article class="plain-item">
       <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-      <p class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time> &middot; {{ words | divided_by: 200 | plus: 1 }} min read</p>
-      <p class="excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 220 }}</p>
-    </div>
-  </li>
-{%- else -%}
-  <li class="empty">Nothing published yet.</li>
-{%- endfor -%}
-</ul>
+      <p class="plain-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        &middot; {{ read_time }} min read
+      </p>
+      <p class="plain-excerpt">{{ post.description | default: post.excerpt | strip_html | strip }}</p>
+    </article>
+  {% endfor %}
+</div>
+
+{% if paginator.total_pages > 1 %}
+  {% include post-paginator.html %}
+{% endif %}
