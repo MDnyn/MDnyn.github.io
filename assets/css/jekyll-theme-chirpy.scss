@@ -54,7 +54,7 @@
 /* Home keeps the right column empty, as the layout looked before there were posts */
 #main-wrapper:has(#post-list.plain-list) #panel-wrapper .access { display: none; }
 
-/* Post version switch: full write-up / compact company format */
+/* Post version switch: full write-up / compact */
 .version-switch {
   display: inline-flex;
   margin: 0.5rem 0 1.5rem;
