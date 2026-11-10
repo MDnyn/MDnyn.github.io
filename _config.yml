@@ -179,6 +179,8 @@ collections:
   tabs:
     output: true
     sort_by: order
+  company:
+    output: false
 
 defaults:
   - scope:

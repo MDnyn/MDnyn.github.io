@@ -53,3 +53,33 @@
 
 /* Home keeps the right column empty, as the layout looked before there were posts */
 #main-wrapper:has(#post-list.plain-list) #panel-wrapper .access { display: none; }
+
+/* Post version switch: full write-up / compact company format */
+.version-switch {
+  display: inline-flex;
+  margin: 0.5rem 0 1.5rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 999px;
+  overflow: hidden;
+
+  button {
+    border: 0;
+    background: transparent;
+    color: var(--text-muted-color);
+    padding: 0.35rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  button + button { border-left: 1px solid var(--main-border-color); }
+
+  button.active {
+    background: var(--main-border-color);
+    color: var(--heading-color);
+  }
+}
+
+/* The compact version has no contents panel of its own */
+html.compact-view #toc-wrapper,
+html.compact-view #toc-solo-trigger,
+html.compact-view #toc-bar,
+html.compact-view .toc-border-cover { display: none !important; }
