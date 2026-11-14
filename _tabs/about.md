@@ -14,14 +14,6 @@ written up once they are fixed.
 - Certified Ethical Hacker (CEH), EC-Council
 - Certified Red Team Operator (CRTO), Zero-Point Security
 
-## Published CVEs
-
-| CVE | Product | Vulnerability |
-|-----|---------|---------------|
-| [CVE-2026-116219]({% post_url 2026-10-26-cve-2026-116219-dolibarr-backup-command-injection %}) | Dolibarr | OS command injection in the backup tool |
-| [CVE-2026-116218]({% post_url 2026-10-26-cve-2026-116218-dolibarr-bankaccount-api-sqli %}) | Dolibarr | SQL injection in the bank accounts REST API |
-| [CVE-2026-116217]({% post_url 2026-10-26-cve-2026-116217-rosariosis-menureports-xss %}) | RosarioSIS | Reflected cross-site scripting in Meal Reports |
-
 ## Disclosure
 
 Every advisory here is published after the vendor has shipped a fix and a CVE has been assigned.
