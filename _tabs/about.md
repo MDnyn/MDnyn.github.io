@@ -9,11 +9,20 @@ applications and APIs, with mobile and red team engagements alongside. I also lo
 in software that companies use every day, and report them to the vendor. This blog is where those
 findings are written up once they are fixed.
 
+I am also studying for a Master of Computing at Universiti Sains Islam Malaysia (USIM), where my
+research is on how agencies work together to handle cybercrime.
+
 ## Certifications
 
 - Burp Suite Certified Practitioner (BSCP), PortSwigger
 - Certified Red Team Operator (CRTO), Zero-Point Security
 - Certified Ethical Hacker (CEH), EC-Council
+
+## Education
+
+- Master of Computing, Universiti Sains Islam Malaysia (USIM), in progress
+- Bachelor of Computer Science (Hons), Information Security and Assurance, USIM, 2020 to 2024, First
+  Class Honours
 
 ## Published CVEs
 
@@ -32,6 +41,12 @@ These were fixed by the vendor, but have no CVE ID.
 |---------|---------------|-----------|
 | GrowthBook | Secrets readable in the audit history | [Credited in the fix](https://github.com/growthbook/growthbook/pull/8208) |
 | PRTG Network Monitor | OS command injection and reflected cross-site scripting | [Advisory]({% post_url 2026-12-16-prtg-command-injection-xss %}) |
+
+## Research Paper
+
+Adnin Ali Huddin, Madihah Mohd Saudi and Azuan Ahmad, "Towards Integrated Coordination for Handling
+Cyber-Enabled Crime (CEC): A State-of-the-Art Review". Presented at the 6th International Cyber
+Resilience Conference (CRC 2026), September 2026. Accepted for publication by IEEE.
 
 ## Disclosure
 
