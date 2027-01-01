@@ -39,8 +39,8 @@ These were fixed by the vendor, but have no CVE ID.
 
 | Product | Vulnerability | Reference |
 |---------|---------------|-----------|
-| GrowthBook | Secrets readable in the audit history | [Credited in the fix](https://github.com/growthbook/growthbook/pull/8208) |
-| PRTG Network Monitor | OS command injection and reflected cross-site scripting | [Advisory]({% post_url 2026-12-16-prtg-command-injection-xss %}) |
+| GrowthBook | Secrets readable in the audit history | [Fix](https://github.com/growthbook/growthbook/pull/8208) |
+| PRTG Network Monitor | Command injection and cross-site scripting | [Advisory]({% post_url 2026-12-16-prtg-command-injection-xss %}) |
 
 ## Research Paper
 
